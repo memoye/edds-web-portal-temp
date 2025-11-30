@@ -2,21 +2,22 @@
 
 @theme {
     /* AlignUI Raw Colors */
-    --color-gray-950: oklch(20.46% 0.0000 0);
-    --color-gray-900: oklch(22.64% 0.0000 0);
-    --color-gray-800: oklch(28.09% 0.0000 0);
-    --color-gray-700: oklch(32.11% 0.0000 0);
-    --color-gray-600: oklch(47.48% 0.0000 0);
-    --color-gray-500: oklch(58.29% 0.0000 0);
-    --color-gray-400: oklch(71.55% 0.0000 0);
-    --color-gray-300: oklch(86.07% 0.0000 0);
-    --color-gray-200: oklch(94.01% 0.0000 0);
-    --color-gray-100: oklch(97.02% 0.0000 0);
-    --color-gray-50: oklch(97.61% 0.0000 0);
-    --color-gray-0: oklch(100.00% 0.0000 0);
-    --color-gray-alpha-24: oklch(71.55% 0.0000 0 / 24%);
-    --color-gray-alpha-16: oklch(71.55% 0.0000 0 / 16%);
-    --color-gray-alpha-10: oklch(71.55% 0.0000 0 / 10%);
+    --color-gray-950: oklch(0.131 0.025 287.44);
+    --color-gray-900: oklch(0.19 0.018 287.44);
+    --color-gray-800: oklch(0.26 0.012 287.44);
+    --color-gray-700: oklch(0.32 0.009 287.44);
+    --color-gray-600: oklch(0.45 0.006 287.44);
+    --color-gray-500: oklch(0.55 0.004 287.44);
+    --color-gray-400: oklch(0.70 0.003 287.44);
+    --color-gray-300: oklch(0.84 0.002 287.44);
+    --color-gray-200: oklch(0.92 0.0015 287.44);
+    --color-gray-100: oklch(0.96 0.001 287.44);
+    --color-gray-50:  oklch(0.98 0.0007 287.44);
+    --color-gray-0:   oklch(1 0 287.44);
+
+    --color-gray-alpha-24: oklch(0.70 0.003 287.44 / 24%);
+    --color-gray-alpha-16: oklch(0.70 0.003 287.44 / 16%);
+    --color-gray-alpha-10: oklch(0.70 0.003 287.44 / 10%);
 
     --color-slate-950: oklch(18.26% 0.0196 265.90);
     --color-slate-900: oklch(22.37% 0.0201 271.70);
