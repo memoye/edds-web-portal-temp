@@ -1,47 +1,45 @@
-import {combineReducers, configureStore} from '@reduxjs/toolkit'
+import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import {
-    FLUSH,
-    PAUSE,
-    PERSIST,
-    persistReducer,
-    PURGE,
-    REGISTER,
-    REHYDRATE,
-} from 'redux-persist';
-import {apiSlice} from "./apiSlice";
+  FLUSH,
+  PAUSE,
+  PERSIST,
+  persistReducer,
+  PURGE,
+  REGISTER,
+  REHYDRATE,
+} from "redux-persist";
 import storage from "redux-persist/lib/storage";
-import authReducer from './AuthSlices';
+import { apiSlice } from "./apiSlice";
+import authReducer from "./AuthSlices";
 
 const persistConfig = {
-    key: "root",
-    storage,
-    whitelist: ["auth",],
-    blacklist: ['api']
+  key: "root",
+  storage,
+  whitelist: ["auth"],
+  blacklist: ["api"],
 };
 
 const rootReducer = combineReducers({
-    api: apiSlice.reducer,
-    auth: authReducer,
+  api: apiSlice.reducer,
+  auth: authReducer,
 });
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 export const makeStore = () => {
-    return configureStore({
-        reducer: persistedReducer,
-        middleware: (getDefaultMiddleware) =>
-            getDefaultMiddleware({
-                serializableCheck: {
-                    ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
-                },
-            }).concat(apiSlice.middleware),
-        devTools: process.env.NODE_ENV !== 'production',
-    })
-}
+  return configureStore({
+    reducer: persistedReducer,
+    middleware: (getDefaultMiddleware) =>
+      getDefaultMiddleware({
+        serializableCheck: {
+          ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
+        },
+      }).concat(apiSlice.middleware),
+    devTools: process.env.NODE_ENV !== "production",
+  });
+};
 
 // Infer the type of makeStore
-export type AppStore = ReturnType<typeof makeStore>
-export type RootState = ReturnType<AppStore['getState']>
-export type AppDispatch = AppStore['dispatch']
-
-
+export type AppStore = ReturnType<typeof makeStore>;
+export type RootState = ReturnType<AppStore["getState"]>;
+export type AppDispatch = AppStore["dispatch"];

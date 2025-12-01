@@ -1,97 +1,108 @@
-// AlignUI Datepicker v0.0.0
+"use client";
 
-'use client';
+import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react";
+import type { DayPickerProps } from "react-day-picker";
+import { DayPicker } from "react-day-picker";
 
-import * as React from 'react';
-import { RiArrowLeftSLine, RiArrowRightSLine } from '@remixicon/react';
-import { DayPicker } from 'react-day-picker';
+import { compactButtonVariants } from "@/app/components/ui/Buttons/CompactButton";
 
-import { compactButtonVariants }  from '@/app/components/ui/Buttons/CompactButton';
+import { cn } from "@/utils/cn";
 
-import { cn } from '@/utils/cn';
-
-export type CalendarProps = React.ComponentProps<typeof DayPicker>;
+export type CalendarProps = DayPickerProps;
 
 function Calendar({
-                      classNames,
-                      showOutsideDays = true,
-                      ...rest
-                  }: CalendarProps) {
-    return (
-        <DayPicker
-            showOutsideDays={showOutsideDays}
-            classNames={{
-                multiple_months: '',
-                caption_start: 'p-5',
-                caption_end: 'p-5',
-                months: 'flex divide-x divide-stroke-soft-200',
-                month: 'space-y-2',
-                caption:
-                    'flex justify-center items-center relative rounded-lg bg-bg-weak-50 h-9',
-                caption_label: 'text-label-sm text-text-sub-600 select-none',
-                nav: 'flex items-center',
-                nav_button: compactButtonVariants({
-                    variant: 'white',
-                    size: 'large',
-                }).root({ class: 'absolute' }),
-                nav_button_previous: 'top-1/2 -translate-y-1/2 left-1.5',
-                nav_button_next: 'top-1/2 -translate-y-1/2 right-1.5',
-                table: 'w-full border-collapse',
-                head_row: 'flex gap-2',
-                head_cell:
-                    'text-text-soft-400 text-label-sm uppercase size-10 flex items-center justify-center text-center select-none',
-                row: 'grid grid-flow-col auto-cols-auto w-full mt-2 gap-2',
-                cell: cn(
-                    // base
-                    'group/cell relative size-10 shrink-0 select-none p-0',
-                    // range
-                    '[&:has(.day-range-middle)]:bg-primary-alpha-10',
-                    'first:[&:has([aria-selected])]:rounded-l-lg last:[&:has([aria-selected])]:rounded-r-lg',
-                    // first range el
-                    '[&:not(:has(button))+:has(.day-range-middle)]:rounded-l-lg',
-                    // last range el
-                    '[&:not(:has(+_*_button))]:rounded-r-lg',
-                    // hide before if next sibling not selected
-                    '[&:not(:has(+_*_[type=button]))]:before:hidden',
-                    // merged bg
-                    'before:absolute before:inset-y-0 before:-right-2 before:hidden before:w-2 before:bg-primary-alpha-10',
-                    'last:[&:has(.day-range-middle)]:before:hidden',
-                    // middle
-                    '[&:has(.day-range-middle)]:before:block',
-                    // start
-                    '[&:has(.day-range-start)]:before:block [&:has(.day-range-start)]:before:w-3',
-                    // end
-                    '[&:has(.day-range-end):not(:first-child)]:before:!block [&:has(.day-range-end)]:before:left-0 [&:has(.day-range-end)]:before:right-auto',
-                ),
-                day: cn(
-                    // base
-                    'flex size-10 shrink-0 items-center justify-center rounded-lg text-center text-label-sm text-text-sub-600 outline-none',
-                    'transition duration-200 ease-out',
-                    // hover
-                    'hover:bg-bg-weak-50 hover:text-text-strong-950',
-                    // selected
-                    'aria-[selected]:bg-primary-base aria-[selected]:text-static-white',
-                    // focus visible
-                    'focus:outline-none focus-visible:bg-bg-weak-50 focus-visible:text-text-strong-950',
-                ),
-                day_range_start: 'day-range-start',
-                day_range_end: 'day-range-end',
-                day_selected: 'day-selected',
-                day_range_middle: 'day-range-middle !text-primary-base !bg-transparent',
-                day_today: 'day-today',
-                day_outside:
-                    'day-outside !text-text-disabled-300 aria-[selected]:!text-static-white',
-                day_disabled: 'day-disabled !text-text-disabled-300',
-                day_hidden: 'invisible',
-                ...classNames,
-            }}
-            components={{
-                IconLeft: () => <RiArrowLeftSLine className='size-5' />,
-                IconRight: () => <RiArrowRightSLine className='size-5' />,
-            }}
-            {...rest}
-        />
-    );
+  classNames,
+  showOutsideDays = true,
+  ...rest
+}: CalendarProps) {
+  return (
+    <DayPicker
+      showOutsideDays={showOutsideDays}
+      classNames={{
+        root: "",
+        months: "flex divide-x divide-stroke-soft-200",
+        month: "space-y-2",
+        month_caption:
+          "flex justify-center items-center relative rounded-lg bg-bg-weak-50 h-9",
+        caption_label: "text-label-sm text-text-sub-600 select-none",
+        nav: "flex items-center",
+        button_previous: cn(
+          compactButtonVariants({
+            variant: "white",
+            size: "large",
+          }).root({ class: "" }),
+          "absolute top-1/2 left-1.5 -translate-y-1/2"
+        ),
+        button_next: cn(
+          compactButtonVariants({
+            variant: "white",
+            size: "large",
+          }).root({ class: "" }),
+          "absolute top-1/2 right-1.5 -translate-y-1/2"
+        ),
+        month_grid: "w-full border-collapse",
+        weekdays: "flex gap-2",
+        weekday:
+          "text-text-soft-400 text-label-sm uppercase size-10 flex items-center justify-center text-center select-none",
+        week: "grid grid-flow-col auto-cols-auto w-full mt-2 gap-2",
+        day_button: cn(
+          // base
+          "flex size-10 shrink-0 items-center justify-center rounded-lg text-center text-label-sm text-text-sub-600 outline-none",
+          "transition duration-200 ease-out",
+          // hover
+          "hover:bg-bg-weak-50 hover:text-text-strong-950",
+          // focus visible
+          "focus:outline-none focus-visible:bg-bg-weak-50 focus-visible:text-text-strong-950"
+        ),
+        day: cn(
+          // base
+          "group/cell relative size-10 shrink-0 p-0 select-none",
+          // range
+          "[&:has(.range_middle)]:bg-primary-alpha-10",
+          "first:[&:has([aria-selected])]:rounded-l-lg last:[&:has([aria-selected])]:rounded-r-lg",
+          // first range el
+          "[&:not(:has(button))+:has(.range_middle)]:rounded-l-lg",
+          // last range el
+          "[&:not(:has(+_*_button))]:rounded-r-lg",
+          // hide before if next sibling not selected
+          "[&:not(:has(+_*_[type=button]))]:before:hidden",
+          // merged bg
+          "before:absolute before:inset-y-0 before:-right-2 before:hidden before:w-2 before:bg-primary-alpha-10",
+          "last:[&:has(.range_middle)]:before:hidden",
+          // middle
+          "[&:has(.range_middle)]:before:block",
+          // start
+          "[&:has(.range_start)]:before:block [&:has(.range_start)]:before:w-3",
+          // end
+          "[&:has(.range_end)]:before:right-auto [&:has(.range_end)]:before:left-0 [&:has(.range_end):not(:first-child)]:before:!block"
+        ),
+        range_start: "range_start",
+        range_end: "range_end",
+        selected: cn(
+          "selected",
+          "[&>button]:bg-primary-base [&>button]:text-static-white",
+          "[&>button]:hover:bg-primary-base [&>button]:hover:text-static-white"
+        ),
+        range_middle:
+          "range_middle [&>button]:!text-primary-base [&>button]:!bg-transparent",
+        today: "today",
+        outside:
+          "outside [&>button]:!text-text-disabled-300 [&.selected>button]:!text-static-white",
+        disabled: "disabled [&>button]:!text-text-disabled-300",
+        hidden: "invisible",
+        ...classNames,
+      }}
+      components={{
+        Chevron: ({ orientation }) =>
+          orientation === "left" ? (
+            <RiArrowLeftSLine className="size-5" />
+          ) : (
+            <RiArrowRightSLine className="size-5" />
+          ),
+      }}
+      {...rest}
+    />
+  );
 }
 
 export { Calendar };

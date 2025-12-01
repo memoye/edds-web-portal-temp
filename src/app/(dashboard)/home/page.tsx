@@ -1,12 +1,7 @@
-'use client'
-import ThemeSwitcher from "@/app/components/ThemeSwitcher";
-import React from "react";
+"use client";
+
+import { AppPage } from "@/app/components/AppPage";
 
 export default function Home() {
-
-    return (
-        <div>
-            <ThemeSwitcher/>
-        </div>
-    );
+  return <AppPage title="Home">Hello world!</AppPage>;
 }

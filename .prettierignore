@@ -1,0 +1,24 @@
+# Dependencies
+node_modules
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Next.js
+.next
+out
+build
+dist
+
+# Environment files
+.env
+.env.*
+
+# Misc
+.DS_Store
+*.log
+*.cache
+.turbo
+
+# Generated files
+next-env.d.ts
