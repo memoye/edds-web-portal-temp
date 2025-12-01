@@ -69,7 +69,7 @@ export default function NotFound() {
     </div>
   );
 
-  if (isLoggedIn) return comp;
+  if (!isLoggedIn) return comp;
 
   return (
     <SidebarProvider>
