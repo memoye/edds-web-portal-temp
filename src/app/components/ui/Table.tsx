@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 
-import * as Divider from '@/app/components/Divider';
+import * as Divider from '@/app/components/ui/Divider';
 import { cn } from '@/utils/cn';
 
 const Table = React.forwardRef<

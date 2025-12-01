@@ -21,7 +21,6 @@ interface AuthState {
     refreshExpiry: string;
     lastActivity: number;
     username: string | null;
-    defaultCurrency: string | null
 }
 
 interface TokenUser {
@@ -43,7 +42,6 @@ const initialState: AuthState = {
     refreshExpiry: new Date().toISOString(),
     lastActivity: new Date().getTime(),
     username: null,
-    defaultCurrency: null
 };
 
 
@@ -85,10 +83,6 @@ const authSlice = createSlice({
             state.username = action.payload;
         },
 
-        setDefaultCurrency: (state, action) => {
-            state.defaultCurrency = action.payload;
-        },
-
         logout: (state) => {
             state.user = {} as TokenUser;
             state.token = null;
@@ -97,7 +91,6 @@ const authSlice = createSlice({
             state.refreshExpiry = new Date().toISOString();
             state.lastActivity = new Date().getTime();
             state.username = null
-            state.defaultCurrency = null;
 
         },
 
@@ -112,7 +105,7 @@ export const {
     setCredentials,
     logout,
     activity,
-    setUserName, setDefaultCurrency
+    setUserName
 } = authSlice.actions;
 
 export const authActions = authSlice.actions;

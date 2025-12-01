@@ -2,7 +2,7 @@ import {Lato as FontSans} from 'next/font/google';
 import './globals.css';
 import {cn} from '@/utils/cn';
 import {ThemeProvider} from 'next-themes';
-import {Toaster} from "@/app/components/Toast/Toast";
+import {Toaster} from "@/app/components/ui/Stepper/Toast/Toast";
 import Providers from "@/api/StoreProviderWrapper";
 
 const lato = FontSans({

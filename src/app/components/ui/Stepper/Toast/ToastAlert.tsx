@@ -7,8 +7,8 @@ import {
     RiMagicFill,
 } from '@remixicon/react';
 
-import * as Alert from '@/app/components/Alert';
-import { toast } from '@/app/components/Toast/Toast';
+import * as Alert from '@/app/components/ui/Alert';
+import { toast } from '@/app/components/ui/Stepper/Toast/Toast';
 
 type AlertToastProps = {
     t: string | number;

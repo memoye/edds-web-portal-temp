@@ -9,7 +9,7 @@ import {
     RiHome9Fill,
     RiLogoutBoxLine, RiSettings2Fill, RiWalletFill
 } from "@remixicon/react";
-import * as TabMenuVertical from '@/app/components/TabMenu/TabMenuVertical';
+import * as TabMenuVertical from '@/app/components/ui/TabMenu/TabMenuVertical';
 // import * as Accordion from '@/app/components/Accordion';
 
 import {usePathname, useRouter} from "next/navigation";

@@ -15,7 +15,7 @@ import authReducer from './AuthSlices';
 const persistConfig = {
     key: "root",
     storage,
-    whitelist: ["auth", 'paychat'],
+    whitelist: ["auth",],
     blacklist: ['api']
 };
 

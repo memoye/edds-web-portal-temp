@@ -6,7 +6,7 @@ import * as React from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { RiCloseLine } from '@remixicon/react';
 
-import * as CompactButton from '@/app/components/Buttons/CompactButton';
+import * as CompactButton from '@/app/components/ui/Buttons/CompactButton';
 import { cn } from '@/utils/cn';
 
 const DrawerRoot = DialogPrimitive.Root;

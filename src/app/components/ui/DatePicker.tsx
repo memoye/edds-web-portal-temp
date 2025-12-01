@@ -6,7 +6,7 @@ import * as React from 'react';
 import { RiArrowLeftSLine, RiArrowRightSLine } from '@remixicon/react';
 import { DayPicker } from 'react-day-picker';
 
-import { compactButtonVariants }  from '@/app/components/Buttons/CompactButton';
+import { compactButtonVariants }  from '@/app/components/ui/Buttons/CompactButton';
 
 import { cn } from '@/utils/cn';
 
