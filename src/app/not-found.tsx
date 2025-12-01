@@ -2,17 +2,19 @@
 
 import { useIsLoggedIn } from "@/api/isLoggedInHook";
 import { AppSidebar } from "@/app/components/AppSidebar";
-import { Button } from "@/components/ui/button";
-import { SidebarInset, SidebarProvider } from "@/components/ui/Sidebar";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import {
   RiArrowLeftLine,
   RiErrorWarningLine,
   RiHome5Line,
 } from "@remixicon/react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { AppPage } from "./components/AppPage";
+import { Button } from "./components/ui/Buttons/Button";
 
 export default function NotFound() {
+  const router = useRouter();
   const isLoggedIn = useIsLoggedIn();
 
   const comp = (
@@ -35,29 +37,27 @@ export default function NotFound() {
 
         {/* Description */}
         <p className="mb-8 max-w-md text-paragraph-lg text-foreground-sub">
-          Sorry, we couldn't find the page you're looking for. The page may have
-          been moved or deleted.
+          Sorry, we couldn&apos;t find the page you&apos;re looking for. The
+          page may have been moved or deleted.
         </p>
 
         {/* Action Buttons */}
         <div className="flex flex-col items-center gap-3 sm:flex-row">
-          <Button asChild size="lg">
+          <Button asChild>
             <Link href="/">
               <RiHome5Line />
               Back to Home
             </Link>
           </Button>
-          <Button asChild variant="outline" size="lg">
-            <Link href="javascript:history.back()">
-              <RiArrowLeftLine />
-              Go Back
-            </Link>
+          <Button onClick={router.back} variant="neutral">
+            <RiArrowLeftLine />
+            Go Back
           </Button>
         </div>
 
         {/* Optional: Help text */}
         <p className="mt-8 text-paragraph-sm text-foreground-soft">
-          Need help?{" "}
+          Need help?&nbsp;
           <Link
             href="/support"
             className="text-primary underline-offset-4 hover:underline"

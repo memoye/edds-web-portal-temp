@@ -14,7 +14,7 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
-} from "@/components/ui/Sidebar";
+} from "@/components/ui/sidebar";
 import {
   RemixiconComponentType,
   RiArchiveStackFill,

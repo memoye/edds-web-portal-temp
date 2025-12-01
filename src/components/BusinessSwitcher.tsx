@@ -6,19 +6,16 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
-} from "@/components/ui/DropdownMenu";
+} from "@/components/ui/dropdown-menu";
 import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from "@/components/ui/Sidebar";
-import { useIsMobile } from "@/hooks/useMobile";
+} from "@/components/ui/sidebar";
 import { cn } from "@/utils/cn";
 import { RiAddLine, RiExpandUpDownLine } from "@remixicon/react";
 
 export function BusinessSwitcher() {
-  const isMobile = useIsMobile();
-
   return (
     <SidebarMenu>
       <SidebarMenuItem>

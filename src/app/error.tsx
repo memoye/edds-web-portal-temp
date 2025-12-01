@@ -1,8 +1,9 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import { RiAlertLine, RiHome5Line, RiRefreshLine } from "@remixicon/react";
+import Link from "next/link";
 import { useEffect } from "react";
+import { Button } from "./components/ui/Buttons/Button";
 
 export default function Error({
   error,
@@ -59,15 +60,15 @@ export default function Error({
 
         {/* Action Buttons */}
         <div className="flex flex-col items-center gap-3 sm:flex-row">
-          <Button onClick={() => reset()} size="lg">
+          <Button onClick={() => reset()}>
             <RiRefreshLine />
             Try Again
           </Button>
-          <Button asChild variant="outline" size="lg">
-            <a href="/">
+          <Button asChild variant="neutral">
+            <Link href="/">
               <RiHome5Line />
               Back to Home
-            </a>
+            </Link>
           </Button>
         </div>
 

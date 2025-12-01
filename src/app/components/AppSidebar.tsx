@@ -11,7 +11,7 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
-} from "@/components/ui/Sidebar";
+} from "@/components/ui/sidebar";
 import Link from "next/link";
 
 // export interface SidebarItem {

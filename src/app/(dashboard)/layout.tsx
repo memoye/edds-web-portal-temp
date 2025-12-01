@@ -1,5 +1,5 @@
 import { AppSidebar } from "@/app/components/AppSidebar";
-import { SidebarInset, SidebarProvider } from "@/components/ui/Sidebar";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 
 export default function DashboardLayout({ children }: LayoutProps<"/">) {
   return (
